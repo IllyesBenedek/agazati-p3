@@ -4,7 +4,19 @@ A leggyakoribb_karakter(fname) függvény
 paraméterként egy fájlnevet kap és
 visszatér a  fájlban leggyakrabban előforduló karakterrel.
 '''
-
+def leggyakoribb_karakter(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        karakter = f.read()
+    
+    if karakter == "":
+        return None
+    
+    max_karakter = karakter[0]
+    
+    for i in karakter:
+        if karakter.count(i) > karakter.count(max_karakter):
+            max_karakter = i
+    return max_karakter
 
 # --------------------------
 '''
@@ -45,7 +57,10 @@ Készíts függvényt szaz_szam_fajlba néven, amely 1-tól 100-ig egyesével ki
 Minden szám kerüljön új sorba.
 A fájl nevét paraméterként kapja meg a függvény.
 '''
-
+def szaz_szam_fajlba(fajnev):
+    with open(fajnev, "w", encoding="utf-8") as f:
+        for i in range(1, 101):
+            f.write(str(i) + "\n")
 
 # --------------------------
 '''
@@ -85,7 +100,16 @@ Feladat: Legkisebb szám egy szövegfájlban.
 Írj egy függvényt legkisebb_szam_a_fajlban néven, amely visszatér egy szövegfájlban levő lekisebb számmal.
 A függvény bemenő paramétere a fájl neve.
 '''
-
+def legkisebb_szam_a_fajlban(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        lista = f.read().split()
+    if lista == []:
+        return None
+    min = int(lista[0])
+    for i in lista:
+        if int(i) < min:
+            min = int(i)
+    return min
 
 # --------------------------
 '''
@@ -93,7 +117,12 @@ Feladat: Utolsó karakter a szövegfájlban
 Írj egy függvényt utolso_karakter_a_fajlban néven, amely visszatér egy szövegfájl utolsó karakterével.
 A függvény bemenő paramétere a fájl neve.
 '''
-
+def utolso_karakter_a_fajlban(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        karakter = f.read()
+    if karakter == "":
+        return None
+    return karakter[-1]
 
 # --------------------------
 '''
@@ -163,7 +192,15 @@ Feladat: Számok átlaga egy szövegfájlban.
 Írj egy függvényt szamok_atlaga_a_fajlban néven, amely visszatér egy szövegfájlban levő számok átlagával.
 A függvény bemenő paramétere a fájl neve.
 '''
-
+def szamok_atlaga_a_fajlban(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        lista = f.read().split()
+    if lista == []:
+        return 0
+    ossz = 0
+    for i in lista:
+        ossz += int(i)
+    return ossz / len(lista)
 
 # --------------------------
 '''
@@ -171,7 +208,16 @@ Feladat: Leggyakoribb szám a szövegfájlban.
 Írj egy függvényt leggyakoribb_szam_a_fajlban néven, amely visszatér a szövegfájlban levő leggyakoribb számmal.
 A függvény bemenő paramétere a fájl neve.
 '''
-
+def leggyakoribb_szam_a_fajlban(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        lista = f.read().split()
+    if lista == []:
+        return None
+    gyak = lista[0]
+    for i in lista:
+        if lista.count(i) > lista.count(gyak):
+            gyak = i
+    return int(gyak)
 
 # --------------------------
 '''
@@ -186,7 +232,13 @@ A Negyzet osztály rendelkezik egy terulet() nevü metódussal,
     amely az osztály segítségével létrehozott objektum metódusaként 
         visszaadja az adott objektum területét.
 '''
-
+class Negyzet:
+    def __init__(self, oldal):
+        self.oldal = oldal
+    def kerulet(self):
+        return 4 * self.oldal
+    def terulet(self):
+        return self.oldal * self.oldal
 
 # --------------------------
 '''
@@ -201,7 +253,13 @@ A Kocka osztály rendelkezik egy felszin() nevü metódussal,
     amely az osztály segítségével létrehozott objektum metódusaként 
     visszaadja az adott objektum felszínét.
 '''
-
+class Kocka:
+    def __init__(self, oldal):
+        self.oldal = oldal
+    def felszin(self):
+        return 6 * self.oldal * self.oldal
+    def terfogat(self):
+        return self.oldal ** 3
 
 # --------------------------
 '''
@@ -248,7 +306,14 @@ A Teglalap osztály rendelkezik egy terulet() nevü metódussal,
     amely az osztály segítségével létrehozott objektum metódusaként 
         visszaadja az adott objektum területét.
 '''
-
+class Teglalap:
+    def __init__(self, a, b):
+        self.a = a
+        self.b = b
+    def kerulet(self):
+        return 2 * (self.a + self.b)
+    def terulet(self):
+        return self.a * self.b
 
 # --------------------------
 '''
@@ -256,7 +321,16 @@ Feladat: Legnagyobb szám egy szövegfájlban.
 Írj egy függvényt legnagyobb_szam_a_fajlban néven, amely visszatér egy szövegfájlban levő legnagyobb számmal.
 A függvény bemenő paramétere a fájl neve.
 '''
-
+def legnagyobb_szam_a_fajlban(fajnev):
+    with open(fajnev, "r", encoding="utf-8") as f:
+        lista = f.read().split()
+    if lista == []:
+        return None
+    max = int(lista[0])
+    for i in lista:
+        if int(i) > max:
+            max = int(i)
+    return max
 
 # --------------------------
 '''
@@ -287,7 +361,13 @@ A sorok_szama nevű függvény
 paraméterként egy fájlnevet kap és
 visszatér a fájlban levő sorok számával.
 '''
-
+def sorok_szama(fajnev):
+    with open(fajnev, "r", encoding="utf-8")as f:
+        
+        db = 0
+        for i in f:
+            db += 1
+        return db
 
 # --------------------------
 '''
@@ -295,7 +375,9 @@ Feladat: String fájlba írása
 A string_fajlba nevű függvény az első paraméterként kapott sztringet fájlba írja.
 A fájl nevét második paraméterként kapja meg a függvény.
 '''
-
+def string_fajlba(szoveg, fajnev):
+    with open(fajnev, "w", encoding="utf-8") as f:
+        f.write(szoveg)
 
 # --------------------------
 '''
